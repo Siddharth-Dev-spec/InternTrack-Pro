@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile • InternTrack Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Manage your profile and internship details." />
+</head>
+<body class="app-page">
+  <header class="topbar topbar--app">
+    <a class="brand-bar" href="index.html">
+      <img class="brand-icon" src="assets/logo-icon.svg" alt="logo" />
+      <span class="brand-name">InternTrack Pro</span>
+    </a>
+    <nav class="app-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="tasks.html" class="nav-link">Tasks</a>
+      <a href="kpi.html" class="nav-link">KPI</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="feedback.html" class="nav-link">Feedback</a>
+      <a href="profile.html" class="nav-link">Profile</a>
+    </nav>
+    <div class="user-actions">
+      <span id="userDisplay" class="user-display"></span>
+      <button class="btn btn--ghost" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <h1>Your Profile</h1>
+        <p class="muted">Update internship details, contact info, and preferences.</p>
+      </div>
+      <div id="profilePanel" class="glass-card">
+        <p>Loading profile...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2026 InternTrack Pro</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

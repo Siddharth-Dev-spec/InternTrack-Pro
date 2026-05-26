@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign up for InternTrack Pro with a guided multi-step registration experience." />
+  <title>InternTrack Pro | Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-shell page-fade">
+    <header class="topbar topbar--auth">
+      <a class="brand-bar" href="index.html">
+        <img class="brand-icon" src="assets/logo-icon.svg" alt="InternTrack Pro logo" />
+        <div>
+          <span class="brand-name">InternTrack Pro</span>
+          <small>Track Progress. Build Careers.</small>
+        </div>
+      </a>
+      <nav class="auth-nav">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="signup-grid">
+      <div class="float-spot spot-c" data-float="6"></div>
+      <div class="float-spot spot-d" data-float="4"></div>
+      <section class="signup-panel glass-card">
+        <div class="signup-head">
+          <span class="eyebrow">Create your secure account</span>
+          <h1>Ready to elevate your internship experience?</h1>
+          <p>Sign up in a few simple steps and start tracking tasks, attendance, and mentor guidance with clarity.</p>
+        </div>
+
+        <div class="progress-strip" aria-label="Signup progress">
+          <div class="progress-step active" data-step="1"><span>1</span><small>Personal</small></div>
+          <div class="progress-step" data-step="2"><span>2</span><small>Academic</small></div>
+          <div class="progress-step" data-step="3"><span>3</span><small>Internship</small></div>
+          <div class="progress-step" data-step="4"><span>4</span><small>Finish</small></div>
+        </div>
+
+        <form id="signupForm" class="signup-form" novalidate>
+          <fieldset class="form-step form-step--active" data-step="1">
+            <legend>Personal Information</legend>
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" type="text" placeholder="Jane Doe" required />
+                <span class="field-error" id="fullNameError"></span>
+              </div>
+              <div class="input-group">
+                <label for="signupEmail">Email Address</label>
+                <input id="signupEmail" type="email" placeholder="you@school.edu" required />
+                <span class="field-error" id="signupEmailError"></span>
+              </div>
+              <div class="input-group">
+                <label for="phoneNumber">Phone Number</label>
+                <input id="phoneNumber" type="tel" placeholder="+1 234 567 8901" required />
+                <span class="field-error" id="phoneNumberError"></span>
+              </div>
+              <div class="input-group input-group--password">
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" placeholder="Create a password" required />
+                <button type="button" class="toggle-password" data-target="signupPassword">Show</button>
+                <span class="field-help">Use at least 8 characters with numbers and symbols.</span>
+                <span class="field-error" id="signupPasswordError"></span>
+              </div>
+              <div class="input-group input-group--password">
+                <label for="confirmPassword">Confirm Password</label>
+                <input id="confirmPassword" type="password" placeholder="Confirm your password" required />
+                <button type="button" class="toggle-password" data-target="confirmPassword">Show</button>
+                <span class="field-error" id="confirmPasswordError"></span>
+              </div>
+              <div class="strength-meter">
+                <span>Password strength</span>
+                <div class="strength-track"><span class="strength-bar" id="passwordStrength"></span></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="2">
+            <legend>Academic Details</legend>
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="collegeName">College Name</label>
+                <input id="collegeName" type="text" placeholder="University of Technology" required />
+                <span class="field-error" id="collegeNameError"></span>
+              </div>
+              <div class="input-group">
+                <label for="degreeName">Degree</label>
+                <input id="degreeName" type="text" placeholder="B.Tech Information Technology" required />
+                <span class="field-error" id="degreeNameError"></span>
+              </div>
+              <div class="input-group">
+                <label for="departmentName">Department</label>
+                <input id="departmentName" type="text" placeholder="Computer Science" required />
+                <span class="field-error" id="departmentNameError"></span>
+              </div>
+              <div class="input-group">
+                <label for="yearOfStudy">Year</label>
+                <select id="yearOfStudy" required>
+                  <option value="">Select year</option>
+                  <option>First Year</option>
+                  <option>Second Year</option>
+                  <option>Third Year</option>
+                  <option>Fourth Year</option>
+                  <option>Graduate</option>
+                </select>
+                <span class="field-error" id="yearOfStudyError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="3">
+            <legend>Internship Information</legend>
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="companyName">Company Name</label>
+                <input id="companyName" type="text" placeholder="Progress Solutions" required />
+                <span class="field-error" id="companyNameError"></span>
+              </div>
+              <div class="input-group">
+                <label for="roleName">Role</label>
+                <input id="roleName" type="text" placeholder="Frontend Intern" required />
+                <span class="field-error" id="roleNameError"></span>
+              </div>
+              <div class="input-group">
+                <label for="duration">Internship Duration</label>
+                <input id="duration" type="text" placeholder="3 months" required />
+                <span class="field-error" id="durationError"></span>
+              </div>
+              <div class="input-group">
+                <label for="mentorName">Mentor Name</label>
+                <input id="mentorName" type="text" placeholder="Sonia Patel" required />
+                <span class="field-error" id="mentorNameError"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="4">
+            <legend>Preferences</legend>
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="profilePhoto">Profile Photo</label>
+                <input id="profilePhoto" type="file" accept="image/*" />
+                <span class="field-help">Upload a clean profile photo for your dashboard.</span>
+              </div>
+              <div class="input-group">
+                <label>Skills Tags</label>
+                <div class="tag-list" id="skillsTagList">
+                  <button type="button" class="tag-btn" data-skill="HTML">HTML</button>
+                  <button type="button" class="tag-btn" data-skill="CSS">CSS</button>
+                  <button type="button" class="tag-btn" data-skill="JavaScript">JavaScript</button>
+                  <button type="button" class="tag-btn" data-skill="React">React</button>
+                  <button type="button" class="tag-btn" data-skill="UX">UX</button>
+                </div>
+                <span class="field-error" id="skillsError"></span>
+              </div>
+              <div class="input-group input-group--checkbox">
+                <label class="checkbox-field">
+                  <input id="notifyEmail" type="checkbox" checked />
+                  <span>Email notifications</span>
+                </label>
+              </div>
+              <div class="input-group input-group--checkbox">
+                <label class="checkbox-field">
+                  <input id="notifySms" type="checkbox" />
+                  <span>SMS updates</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--ghost" id="prevStep">Previous</button>
+            <button type="button" class="btn btn--primary" id="nextStep">Next</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="signup-aside glass-card">
+        <div class="aside-copy">
+          <span class="eyebrow">Internship Onboarding</span>
+          <h2>Structured onboarding built for emerging talent.</h2>
+          <p>Complete the signup flow in minutes and begin tracking goals, tasks, attendance, and mentor insights from day one.</p>
+        </div>
+        <div class="aside-stats">
+          <div><strong>4</strong><span>Steps to finish</span></div>
+          <div><strong>100%</strong><span>Optimized for interns</span></div>
+          <div><strong>Smart</strong><span>Progress tracking</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer site-footer--auth">
+      <div>� 2026 InternTrack Pro.</div>
+      <nav class="footer-nav">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="successOverlay" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <h2>Account Created</h2>
+      <p>Your InternTrack Pro account is ready. You can now login and begin tracking your internship performance.</p>
+      <button class="btn btn--primary" id="gotoLogin">Go to Login</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

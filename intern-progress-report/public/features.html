@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Feature management for InternTrack Pro — customize your internship dashboard, add modules, and track progress." />
+  <title>Features • InternTrack Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="features-page">
+  <div class="page-shell page-fade">
+    <header class="main-header">
+      <div class="brand-group">
+        <a class="brand-bar" href="index.html">
+          <img class="brand-icon" src="assets/logo-icon.svg" alt="InternTrack Pro logo" />
+          <div>
+            <span class="brand-title">InternTrack Pro</span>
+            <small>Feature Control Center</small>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Dashboard</a>
+        <a href="tasks.html">Tasks</a>
+        <a class="active" href="features.html">Reports</a>
+        <a href="kpi.html">Progress</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="pageThemeToggle" aria-label="Toggle theme">🌙</button>
+        <button class="btn btn--secondary" id="supportAction">Support</button>
+      </div>
+    </header>
+
+    <main class="dashboard-layout">
+      <section class="page-hero glass-card">
+        <div>
+          <span class="eyebrow">Feature Studio</span>
+          <h1>Manage Your InternTrack Pro dashboard features dynamically.</h1>
+          <p>Customize internship modules, reorder cards, enable or disable workflows, and manage feature categories with a responsive drag-and-drop builder.</p>
+        </div>
+        <div class="hero-actions-wrap">
+          <button class="btn btn--primary" id="newModuleBtn">Add New Module</button>
+          <button class="btn btn--ghost" id="restoreDefaults">Restore Defaults</button>
+        </div>
+      </section>
+
+      <section class="control-panel glass-card">
+        <div class="control-header">
+          <div>
+            <span class="eyebrow">Your Workspace</span>
+            <h2>Smart feature management for every internship role.</h2>
+          </div>
+          <div class="control-tools">
+            <div class="select-field">
+              <label for="rolePicker">Role</label>
+              <select id="rolePicker">
+                <option value="intern">Intern</option>
+                <option value="mentor">Mentor</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="search-field">
+              <input id="featureSearch" type="search" placeholder="Search modules, tags, or categories" />
+            </div>
+          </div>
+        </div>
+        <div class="module-grid" id="moduleGrid"></div>
+      </section>
+
+      <section class="side-grid">
+        <article class="glass-card module-form-card">
+          <div class="module-form-head">
+            <span class="eyebrow">Add / Edit Module</span>
+            <p>Configure all internship sections without touching code.</p>
+          </div>
+          <form id="featureForm" class="feature-form">
+            <label>Module Title</label>
+            <input id="moduleTitle" placeholder="E.g. KPI Tracking" required />
+            <label>Description</label>
+            <textarea id="moduleDescription" rows="4" placeholder="Describe the feature module."></textarea>
+            <label>Category</label>
+            <input id="moduleCategory" placeholder="Task Management, Reports, Timeline" />
+            <label>Role Access</label>
+            <select id="moduleAccess">
+              <option value="intern">Intern</option>
+              <option value="mentor">Mentor</option>
+              <option value="admin">Admin</option>
+              <option value="all">All Roles</option>
+            </select>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Save Module</button>
+              <button class="btn btn--ghost" type="button" id="resetFeatureForm">Clear</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="glass-card stats-panel">
+          <span class="eyebrow">AI Suggestions</span>
+          <h3>Recommended actions</h3>
+          <div class="suggestion-list" id="suggestionList"></div>
+        </article>
+
+        <article class="glass-card activity-log-card">
+          <span class="eyebrow">Activity Log</span>
+          <h3>Recent customization events</h3>
+          <ul id="activityLog" class="log-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>© 2026 InternTrack Pro</span>
+      <nav class="footer-nav">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

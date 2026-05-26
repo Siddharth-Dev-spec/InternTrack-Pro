@@ -1,0 +1,9 @@
+<svg width="220" height="60" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="220" height="60" rx="18" fill="none"/>
+  <path d="M18 38L28 28L36 36L46 22" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="24" r="4" fill="#2563EB"/>
+  <circle cx="34" cy="34" r="4" fill="#06B6D4"/>
+  <path d="M28 42L34 36" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <text x="60" y="28" fill="#0F172A" font-family="Inter, sans-serif" font-weight="700" font-size="18">InternTrack Pro</text>
+  <text x="60" y="44" fill="#64748B" font-family="Inter, sans-serif" font-size="12">Track Progress. Build Careers.</text>
+</svg>

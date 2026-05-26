@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attendance • InternTrack Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Attendance logs and time tracking." />
+</head>
+<body class="app-page">
+  <header class="topbar topbar--app">
+    <a class="brand-bar" href="index.html">
+      <img class="brand-icon" src="assets/logo-icon.svg" alt="logo" />
+      <span class="brand-name">InternTrack Pro</span>
+    </a>
+    <nav class="app-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="tasks.html" class="nav-link">Tasks</a>
+      <a href="kpi.html" class="nav-link">KPI</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="feedback.html" class="nav-link">Feedback</a>
+      <a href="profile.html" class="nav-link">Profile</a>
+    </nav>
+    <div class="user-actions">
+      <span id="userDisplay" class="user-display"></span>
+      <button class="btn btn--ghost" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <h1>Attendance</h1>
+        <p class="muted">Clock-ins, clock-outs and total hours overview.</p>
+      </div>
+      <div id="attendancePanel" class="glass-card">
+        <form id="addAttendanceForm" class="mini-form">
+          <div class="input-group">
+            <label for="attDate">Date</label>
+            <input id="attDate" type="date" />
+          </div>
+          <div class="input-group">
+            <label for="attLogin">Login Time</label>
+            <input id="attLogin" type="time" />
+          </div>
+          <div class="input-group">
+            <label for="attLogout">Logout Time</label>
+            <input id="attLogout" type="time" />
+          </div>
+          <div class="input-group">
+            <label for="attHours">Hours</label>
+            <input id="attHours" type="number" min="0" step="0.1" />
+          </div>
+          <div class="form-row">
+            <button class="btn btn--primary" type="submit">Add Attendance</button>
+            <button class="btn btn--ghost" type="button" id="refreshAttendance">Refresh</button>
+          </div>
+        </form>
+        <div id="attendanceList">Loading attendance...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2026 InternTrack Pro</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InternTrack Pro dashboard for internship task management, KPI tracking, attendance, mentor feedback, and progress reporting." />
+  <title>InternTrack Pro | Internship Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <div class="page-shell page-fade">
+    <header class="main-header">
+      <a class="brand-bar" href="index.html">
+        <img class="brand-icon" src="assets/logo-icon.svg" alt="InternTrack Pro" />
+        <div>
+          <span class="brand-title">InternTrack Pro</span>
+          <small>Internship Tracker</small>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a class="active" href="index.html">Dashboard</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="features.html">Reports</a>
+        <a href="kpi.html">Progress</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-control">
+          <input id="dashboardSearch" type="search" placeholder="Search tasks, reports, deadlines..." />
+          <button type="button" aria-label="Search">🔍</button>
+        </div>
+        <button class="theme-toggle" id="pageThemeToggle" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="hero-card glass-card">
+        <div class="hero-copy">
+          <span class="eyebrow">Welcome back, <span id="heroUserName">Intern</span></span>
+          <h1>Your internship dashboard is ready.</h1>
+          <p>Manage tasks, monitor progress, collaborate with mentors, upload reports, and stay ahead of every deadline.</p>
+          <div class="hero-meta">
+            <div>
+              <span>Role</span>
+              <strong id="internRole">Product Intern</strong>
+            </div>
+            <div>
+              <span>Company</span>
+              <strong id="companyName">FinTech Co.</strong>
+            </div>
+            <div>
+              <span>Duration</span>
+              <strong id="internDuration">12 weeks</strong>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn--primary" id="actionAddTask">Add Task</button>
+            <button class="btn btn--secondary" id="actionUpdateProgress">Update Progress</button>
+            <button class="btn btn--ghost" id="actionUploadReport">Upload Report</button>
+            <button class="btn btn--ghost" id="actionWeeklyLog">View Weekly Log</button>
+          </div>
+        </div>
+        <div class="hero-status">
+          <div class="progress-ring" aria-label="Internship progress">
+            <div class="progress-circle" data-progress="72"></div>
+            <strong><span id="heroProgress">72</span>%</strong>
+            <span>Progress</span>
+          </div>
+          <div class="status-card">
+            <span class="eyebrow">Active status</span>
+            <h3>On track for completion</h3>
+            <p>Your internship is progressing smoothly and priorities are aligned with mentor goals.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card glass-card">
+          <span class="eyebrow">Total Tasks</span>
+          <strong id="statTotalTasks">24</strong>
+          <p>Tasks assigned for your internship.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <span class="eyebrow">Completed</span>
+          <strong id="statCompletedTasks">18</strong>
+          <p>Tasks completed with mentor approval.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <span class="eyebrow">Pending</span>
+          <strong id="statPendingTasks">6</strong>
+          <p>Tasks that need attention this week.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <span class="eyebrow">Skills Learned</span>
+          <strong id="statSkillsLearned">7</strong>
+          <p>Skills added to your internship profile.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <span class="eyebrow">Progress</span>
+          <strong id="statProgressPercent">72%</strong>
+          <p>Overall completion rate across milestones.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <span class="eyebrow">Days Remaining</span>
+          <strong id="statDaysRemaining">18</strong>
+          <p>Days left before internship completion.</p>
+        </article>
+      </section>
+
+      <section class="chart-block glass-card">
+        <div class="section-header">
+          <span class="eyebrow">Weekly Progress</span>
+          <h2>Task completion and KPI momentum.</h2>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card glass-card">
+            <span class="eyebrow">Weekly progress</span>
+            <div class="bar-chart" id="weeklyChart"></div>
+          </article>
+          <article class="chart-card glass-card">
+            <span class="eyebrow">KPI tracking</span>
+            <div class="progress-list">
+              <div><span>Delivery accuracy</span><progress value="82" max="100"></progress></div>
+              <div><span>Mentor score</span><progress value="89" max="100"></progress></div>
+              <div><span>Attendance</span><progress value="95" max="100"></progress></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="main-panel glass-card">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Weekly Internship Report</span>
+            <h2>Track every activity and update instantly.</h2>
+          </div>
+          <div class="panel-tools">
+            <button class="btn btn--ghost" id="loadReportData">Refresh</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Week</th>
+                <th>Date</th>
+                <th>Task Assigned</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Progress %</th>
+                <th>Skills Used</th>
+                <th>Mentor Feedback</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="sidebar-grid">
+        <article class="glass-card deadline-card">
+          <span class="eyebrow">Upcoming Deadlines</span>
+          <h2>Keep key dates on schedule.</h2>
+          <ul class="deadline-list" id="deadlineList"></ul>
+        </article>
+
+        <article class="glass-card feedback-card">
+          <span class="eyebrow">Mentor Feedback</span>
+          <h3>Latest guidance</h3>
+          <div class="feedback-item">
+            <strong>�Excellent attention to detail on the sprint review.�</strong>
+            <p>� Sarah T., Product Mentor</p>
+          </div>
+          <div class="feedback-item">
+            <strong>�Keep refining your weekly reports for clarity.�</strong>
+            <p>� Anil P., Program Lead</p>
+          </div>
+        </article>
+
+        <article class="glass-card skills-card">
+          <span class="eyebrow">Skills Tracker</span>
+          <div class="skill-row"><span>UI Design</span><progress value="78" max="100"></progress></div>
+          <div class="skill-row"><span>Excel Analysis</span><progress value="64" max="100"></progress></div>
+          <div class="skill-row"><span>API Integration</span><progress value="53" max="100"></progress></div>
+          <div class="skill-tags"><span>Collaboration</span><span>Reporting</span><span>Time Management</span></div>
+        </article>
+
+        <article class="glass-card attendance-card">
+          <span class="eyebrow">Attendance Work Log</span>
+          <div class="attendance-grid">
+            <div><strong>22</strong><span>Logged days</span></div>
+            <div><strong>95%</strong><span>Attendance</span></div>
+            <div><strong>54</strong><span>Hours this week</span></div>
+          </div>
+        </article>
+
+        <article class="glass-card timeline-card">
+          <span class="eyebrow">Internship Timeline</span>
+          <div class="timeline-list compact">
+            <div class="timeline-step completed"><strong>Launch</strong><span>Week 1-2</span></div>
+            <div class="timeline-step current"><strong>Build</strong><span>Week 3-8</span></div>
+            <div class="timeline-step upcoming"><strong>Review</strong><span>Week 9-11</span></div>
+            <div class="timeline-step upcoming"><strong>Final Report</strong><span>Week 12</span></div>
+          </div>
+        </article>
+
+        <article class="glass-card notifications-card">
+          <span class="eyebrow">Notifications</span>
+          <div class="notification-item"><strong>New mentor note received</strong><span>5 min ago</span></div>
+          <div class="notification-item"><strong>Weekly report template updated</strong><span>1 hr ago</span></div>
+          <div class="notification-item"><strong>Document upload confirmed</strong><span>Yesterday</span></div>
+        </article>
+
+        <article class="glass-card notes-card">
+          <span class="eyebrow">Quick Notes</span>
+          <textarea id="quickNotes" placeholder="Write a journal entry or reminders..."></textarea>
+        </article>
+
+        <article class="glass-card documents-card">
+          <span class="eyebrow">Documents</span>
+          <div class="doc-actions">
+            <button class="btn btn--ghost" id="uploadDocumentBtn">Upload Report</button>
+            <button class="btn btn--ghost" id="uploadCertificateBtn">Upload Certificate</button>
+          </div>
+          <ul class="document-list" id="documentList"></ul>
+        </article>
+
+        <article class="glass-card badges-card">
+          <span class="eyebrow">Achievements</span>
+          <div class="badges-grid">
+            <div class="badge">Top Performer</div>
+            <div class="badge">Mentor Favorite</div>
+            <div class="badge">Weekly Star</div>
+          </div>
+        </article>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <span>� 2026 InternTrack Pro</span>
+      <nav class="footer-nav">
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

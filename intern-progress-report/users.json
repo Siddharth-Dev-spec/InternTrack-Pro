@@ -1,0 +1,95 @@
+[
+  {
+    "id": 1,
+    "fullName": "siddharth",
+    "email": "sandy21112004@gmail.com",
+    "phone": "9342581775",
+    "college": "npr college of engineering and technology",
+    "degree": "btech information technology",
+    "department": "information technology",
+    "year": "Graduate",
+    "company": "progress",
+    "role": "backend",
+    "duration": "3 months",
+    "mentor": "subramaniyan",
+    "skills": [
+      "HTML",
+      "CSS"
+    ],
+    "notifyEmail": true,
+    "notifySms": false,
+    "createdAt": "2026-05-26T05:34:22.140Z",
+    "salt": "b0700912879ae1e6d37cc2b128445296",
+    "passwordHash": "d0366fd5c1c4360d2cec51432c000eea5109e1ebd3b9d41bb42ab9f5302e97d2ba5618016393010d6df20b951934abbd5e556c491c872b6451ec3f3f9f885409",
+    "token": "904f7425d52e71595b3971b0e58e47f011afcc3b4d740641"
+  },
+  {
+    "id": 2,
+    "fullName": "Dev Tester",
+    "email": "devtester+1779784548161@example.com",
+    "phone": "9876543219",
+    "college": "Test University",
+    "degree": "BS Computer Science",
+    "department": "Engineering",
+    "year": "3",
+    "company": "FinTech Co.",
+    "role": "Intern",
+    "duration": "12 weeks",
+    "mentor": "Mentor Name",
+    "skills": [
+      "Testing"
+    ],
+    "notifyEmail": false,
+    "notifySms": false,
+    "createdAt": "2026-05-26T08:35:48.232Z",
+    "salt": "40d79a11a2e1e3170b5ebaa227d6be7e",
+    "passwordHash": "b43221deff18e6891af57bee748a8138e28442942c9726c5cefe93baec9ac0f72ad3107d0fa09f210c802fbd7aeb98628f31fa5d33f69c2d21a54966e6a16c27",
+    "token": "25b15f47a37105675c035ea62712719040201b21bfe51e00"
+  },
+  {
+    "id": 3,
+    "fullName": "Dev Tester",
+    "email": "devtester+1779784554066@example.com",
+    "phone": "9876543219",
+    "college": "Test University",
+    "degree": "BS Computer Science",
+    "department": "Engineering",
+    "year": "3",
+    "company": "FinTech Co.",
+    "role": "Intern",
+    "duration": "12 weeks",
+    "mentor": "Mentor Name",
+    "skills": [
+      "Testing"
+    ],
+    "notifyEmail": false,
+    "notifySms": false,
+    "createdAt": "2026-05-26T08:35:54.106Z",
+    "salt": "012334a78a74c742f66283ffff09579a",
+    "passwordHash": "1bbb1fc7069f1dcfc584e7c9821068eff25700a7f675101f39c3894acc5c23bf7b69e7a987b0f4ccc32af110068c07e45c201a265cd5e74df09e1b0e7a6223ab",
+    "token": "48120efaf93b65fe3a04c49ce048a9c1ec00062e7a10ee5c"
+  },
+  {
+    "id": 4,
+    "fullName": "Dev Tester",
+    "email": "devtester+1779784560758@example.com",
+    "phone": "9876543219",
+    "college": "Test University",
+    "degree": "BS Computer Science",
+    "department": "Engineering",
+    "year": "3",
+    "company": "FinTech Co.",
+    "role": "Intern",
+    "duration": "12 weeks",
+    "mentor": "Mentor Name",
+    "skills": [
+      "Testing"
+    ],
+    "notifyEmail": false,
+    "notifySms": false,
+    "createdAt": "2026-05-26T08:36:00.799Z",
+    "salt": "236996bbe2a904575812810e0b0c4f0d",
+    "passwordHash": "6809a220dad2584be611fdbc332f11bf6c65104d1c60daf3cbf2fb7ee51d2359617a15989ea558188244c6b481ec7de5d024e43e98144616d2a752aa8eb5d54a",
+    "token": "1539d5204927101e93d99dc7cda6d2abc96d4cff65a7a0e9"
+  }
+]

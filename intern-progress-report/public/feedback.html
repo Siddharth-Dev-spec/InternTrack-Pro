@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feedback • InternTrack Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Mentor feedback and ratings." />
+</head>
+<body class="app-page">
+  <header class="topbar topbar--app">
+    <a class="brand-bar" href="index.html">
+      <img class="brand-icon" src="assets/logo-icon.svg" alt="logo" />
+      <span class="brand-name">InternTrack Pro</span>
+    </a>
+    <nav class="app-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="tasks.html" class="nav-link">Tasks</a>
+      <a href="kpi.html" class="nav-link">KPI</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="feedback.html" class="nav-link">Feedback</a>
+      <a href="profile.html" class="nav-link">Profile</a>
+    </nav>
+    <div class="user-actions">
+      <span id="userDisplay" class="user-display"></span>
+      <button class="btn btn--ghost" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <h1>Mentor Feedback</h1>
+        <p class="muted">View and add mentor feedback to help interns grow.</p>
+      </div>
+      <div id="feedbackPanel" class="glass-card">
+        <form id="addFeedbackForm" class="mini-form">
+          <div class="input-group">
+            <label for="feedbackRating">Rating (0-5)</label>
+            <input id="feedbackRating" type="number" min="0" max="5" value="5" />
+          </div>
+          <div class="input-group">
+            <label for="feedbackText">Feedback</label>
+            <textarea id="feedbackText" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <button class="btn btn--primary" type="submit">Submit Feedback</button>
+            <button class="btn btn--ghost" type="button" id="refreshFeedback">Refresh</button>
+          </div>
+        </form>
+        <div id="feedbackList">Loading feedback...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2026 InternTrack Pro</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

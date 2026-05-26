@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Login to InternTrack Pro and continue your internship progress tracking." />
+  <title>InternTrack Pro | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-shell page-fade">
+    <header class="topbar topbar--auth">
+      <a class="brand-bar" href="index.html">
+        <img class="brand-icon" src="assets/logo-icon.svg" alt="InternTrack Pro logo" />
+        <div>
+          <span class="brand-name">InternTrack Pro</span>
+          <small>Track Progress. Build Careers.</small>
+        </div>
+      </a>
+      <nav class="auth-nav">
+        <a href="index.html">Home</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+    </header>
+
+    <main class="auth-grid">
+      <div class="float-spot spot-c" data-float="6"></div>
+      <div class="float-spot spot-d" data-float="4"></div>
+      <section class="auth-hero glass-card">
+        <div class="auth-hero-copy">
+          <span class="eyebrow">Welcome Back to InternTrack Pro</span>
+          <h1>Track internship progress, manage weekly tasks, monitor KPIs, and build your career journey efficiently.</h1>
+          <p>Securely return to your internship dashboard, continue momentum, and keep growth visible with polished progress controls.</p>
+        </div>
+        <div class="auth-hero-features">
+          <article class="feature-pill">
+            <strong>Weekly Progress</strong>
+            <p>Clear sprint updates in one dashboard.</p>
+          </article>
+          <article class="feature-pill">
+            <strong>KPI Tracking</strong>
+            <p>See performance and completion rates instantly.</p>
+          </article>
+          <article class="feature-pill">
+            <strong>Mentor Feedback</strong>
+            <p>Capture comments from supervisors in real time.</p>
+          </article>
+          <article class="feature-pill">
+            <strong>Skill Development</strong>
+            <p>Track competencies and internship achievements.</p>
+          </article>
+        </div>
+        <div class="auth-visual">
+          <img src="assets/hero-illustration.svg" alt="Internship dashboard illustration" />
+        </div>
+      </section>
+
+      <section class="auth-panel glass-card">
+        <div class="auth-panel-head">
+          <div>
+            <span class="eyebrow">Secure Login</span>
+            <h2>Access your InternTrack Pro workspace</h2>
+          </div>
+          <button class="theme-toggle" id="pageThemeToggle" aria-label="Toggle theme"></button>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="input-group">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email" placeholder="name@company.com" required />
+            <span class="field-error" id="loginEmailError"></span>
+          </div>
+          <div class="input-group input-group--password">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-password" data-target="loginPassword">Show</button>
+            <span class="field-error" id="loginPasswordError"></span>
+          </div>
+          <div class="form-row form-row--split">
+            <label class="checkbox-field">
+              <input id="rememberMe" type="checkbox" />
+              <span>Remember me</span>
+            </label>
+            <a class="link-secondary" href="#">Forgot Password?</a>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit" data-action="login">Login</button>
+
+          <div class="divider"><span>Or Continue With</span></div>
+          <div class="social-grid">
+            <button class="btn btn--ghost btn--social" type="button" data-provider="Google">Google</button>
+            <button class="btn btn--ghost btn--social" type="button" data-provider="GitHub">GitHub</button>
+            <button class="btn btn--ghost btn--social" type="button" data-provider="LinkedIn">LinkedIn</button>
+          </div>
+
+          <p class="auth-note">Don't have an account? <a href="signup.html">Sign Up</a></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer site-footer--auth">
+      <div>� 2026 InternTrack Pro. All rights reserved.</div>
+      <nav class="footer-nav">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </footer>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

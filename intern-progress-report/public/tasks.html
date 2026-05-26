@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tasks • InternTrack Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Manage weekly tasks and track progress." />
+</head>
+<body class="app-page">
+  <header class="topbar topbar--app">
+    <a class="brand-bar" href="index.html">
+      <img class="brand-icon" src="assets/logo-icon.svg" alt="logo" />
+      <span class="brand-name">InternTrack Pro</span>
+    </a>
+    <nav class="app-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="tasks.html" class="nav-link">Tasks</a>
+      <a href="kpi.html" class="nav-link">KPI</a>
+      <a href="attendance.html" class="nav-link">Attendance</a>
+      <a href="feedback.html" class="nav-link">Feedback</a>
+      <a href="profile.html" class="nav-link">Profile</a>
+    </nav>
+    <div class="user-actions">
+      <span id="userDisplay" class="user-display"></span>
+      <button class="btn btn--ghost" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <h1>📋 Task Management</h1>
+        <p class="muted">Create, update and monitor weekly tasks assigned during the internship.</p>
+      </div>
+
+      <!-- Add Task Form -->
+      <div id="tasksPanel" class="glass-card">
+        <div class="section-header">
+          <h2>Add New Task</h2>
+          <p>Create tasks with title, description, priority, and due dates to stay organized.</p>
+        </div>
+        <form id="addTaskForm" class="task-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="taskTitle">Task Title *</label>
+              <input id="taskTitle" type="text" placeholder="e.g., Complete UI Design" required />
+            </div>
+            <div class="input-group">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option value="low">🟢 Low</option>
+                <option value="medium" selected>🟡 Medium</option>
+                <option value="high">🔴 High</option>
+                <option value="critical">🔥 Critical</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="taskDesc">Description *</label>
+            <textarea id="taskDesc" placeholder="Describe what needs to be done..." rows="3" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="taskDueDate">Due Date</label>
+              <input id="taskDueDate" type="date" />
+            </div>
+            <div class="input-group">
+              <label for="taskCategory">Category</label>
+              <input id="taskCategory" type="text" placeholder="e.g., Development, Design, Documentation" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">+ Add Task</button>
+            <button class="btn btn--ghost" type="button" id="resetTaskForm">Clear Form</button>
+            <button class="btn btn--secondary" type="button" id="refreshTasks">🔄 Refresh Tasks</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter & Search -->
+      <div class="glass-card filter-panel">
+        <div class="filter-controls">
+          <input id="taskSearch" type="search" placeholder="🔍 Search tasks by title or category..." class="search-input" />
+          <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="pending">⏳ Pending</option>
+            <option value="in-progress">⚙️ In Progress</option>
+            <option value="completed">✅ Completed</option>
+          </select>
+          <select id="priorityFilter">
+            <option value="">All Priorities</option>
+            <option value="low">🟢 Low</option>
+            <option value="medium">🟡 Medium</option>
+            <option value="high">🔴 High</option>
+            <option value="critical">🔥 Critical</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tasks Display -->
+      <div class="glass-card tasks-display">
+        <div class="section-header">
+          <h2>Your Tasks <span id="taskCount" class="badge">0</span></h2>
+          <p>Manage, track, and complete your internship tasks efficiently.</p>
+        </div>
+        <div id="tasksList" class="tasks-container">
+          <p class="empty-state">No tasks yet. Add one to get started! 🚀</p>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="stats-grid">
+        <div class="stat-card glass-card">
+          <h3>📊 Total Tasks</h3>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card glass-card">
+          <h3>✅ Completed</h3>
+          <strong id="statCompleted">0</strong>
+        </div>
+        <div class="stat-card glass-card">
+          <h3>⚙️ In Progress</h3>
+          <strong id="statInProgress">0</strong>
+        </div>
+        <div class="stat-card glass-card">
+          <h3>⏳ Pending</h3>
+          <strong id="statPending">0</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2026 InternTrack Pro</div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
