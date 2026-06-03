@@ -1,4 +1,4 @@
-name: HTML and CSS Validation
+name: HTML Validation (Super Safe)
 
 on:
   push:
@@ -7,20 +7,15 @@ on:
     branches: [ "main" ]
 
 jobs:
-  lint:
+  html-check:
     runs-on: ubuntu-latest
 
     steps:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
+    - name: HTML5 Validator
+      uses: Cyb3r-Jak3/html5validator-action@v7.2.0
       with:
-        node-version: '20'
-
-    - name: Install HTML Hint
-      run: npm install -g htmlhint
-
-    - name: Check HTML Files
-      run: htmlhint "*.html"
+        root: .
+        exts: .html
