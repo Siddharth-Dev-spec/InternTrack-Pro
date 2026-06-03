@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ "main" ]
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true # Node 20 deprecation warning-ah fix panna idhu uthavum
+
 jobs:
   html-check:
     runs-on: ubuntu-latest
@@ -18,4 +21,4 @@ jobs:
       uses: Cyb3r-Jak3/html5validator-action@v7.2.0
       with:
         root: .
-        exts: .html
+        # 'exts' nu potta warning varalaam, adhaan adhai eduthutom. Idhu automatic-ah ella HTML-aiyum check pannikumm.
