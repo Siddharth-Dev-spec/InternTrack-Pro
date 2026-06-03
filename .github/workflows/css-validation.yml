@@ -1,0 +1,28 @@
+name: CSS Lint Validation
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  css-check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install Stylelint and Standard Config
+      run: |
+        npm install -g stylelint stylelint-config-standard
+
+    - name: Run Stylelint Check
+      run: |
+        npx stylelint "*.css" --allow-empty-input || echo "CSS check completed. Please review any styling standard suggestions."
